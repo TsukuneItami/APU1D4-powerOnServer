@@ -28,8 +28,10 @@ To load the driver automatically at boot, add `gpio-nct5104d` to
 ## 2. Power on the PC
 
 ```sh
-sudo ./powerOn.bash
+sudo ./powerOn.sh
 ```
+
+(No Bash needed - the script is plain POSIX sh.)
 
 This exports GPIO 15, configures it as output, closes the relay for
 500 ms and opens it again.
@@ -40,7 +42,7 @@ This exports GPIO 15, configures it as output, closes the relay for
 > ping) and skip the pulse when it is already up.
 
 Relay logic and pulse duration are configurable at the top of
-`powerOn.bash` (`GPIO_PIN`, `PULSE_MS`, `RELAY_ON`/`RELAY_OFF`). If your
+`powerOn.sh` (`GPIO_PIN`, `PULSE_MS`, `RELAY_ON`/`RELAY_OFF`). If your
 relay closes the circuit on a **LOW** signal, swap `RELAY_ON` and
 `RELAY_OFF`.
 
@@ -57,7 +59,7 @@ After=multi-user.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/powerOn.bash
+ExecStart=/usr/local/bin/powerOn.sh
 ```
 
 ```ini
