@@ -19,6 +19,8 @@ run `make` in the driver folder on the target machine<br>
 <b>Load the driver:</b><br>
 `insmod gpio-nct5104d.ko`
 
+>check with: `dmesg | grep gpio-nct5104d`
+
 <b>Unload the driver:</b><br>
 unexport all the used GPIO Pins first, then run<br>
 `rmmod gpio-nct5104d.ko`
@@ -62,3 +64,5 @@ see the Kernel documentation for more details:<br>
 https://www.kernel.org/doc/Documentation/gpio/sysfs.txt<br>
 https://www.kernel.org/doc/Documentation/gpio/gpio-legacy.txt<br>
 and so on...
+
+>search for devices in network: `arp-scan --interface=wlp4s0 --localnet`
