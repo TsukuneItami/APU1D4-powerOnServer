@@ -21,23 +21,43 @@ esac
 
 # --- Prompt for pulse duration ---
 echo "Select pulse duration (ms):"
-echo "1) 300"
-echo "2) 500 (default)"
-echo "3) 1000"
+echo "1) 500"
+echo "2) 1000 (default)"
+echo "3) 5000"
 echo "4) Other"
 read -r -p "Enter choice [1-4]: " PULSE_CHOICE
 case "$PULSE_CHOICE" in
-    1) PULSE_MS=300 ;;
-    3) PULSE_MS=1000 ;;
+    1) PULSE_MS=500 ;;
+    3) PULSE_MS=5000 ;;
     4)
         read -r -p "Enter custom duration (ms): " PULSE_MS
         ;;
     *)
-        PULSE_MS=500
+        PULSE_MS=1000
         ;;
 esac
 
-GPIO_PIN=14
+# --- Prompt for GPIO pin number ---
+echo "Select GPIO pin number to use:"
+echo "1) 14 (default)"
+echo "2) 15"
+echo "3) 16"
+echo "4) Other"
+read -r -p "Enter choice [1-4]: " GPIO_PIN_CHOICE
+case "$GPIO_PIN_CHOICE" in
+    2)
+        GPIO_PIN=15
+        ;;
+    3)
+        GPIO_PIN=16
+        ;;
+    4)
+        read -r -p "Enter custom GPIO pin number: " GPIO_PIN
+        ;;
+    *)
+        GPIO_PIN=14
+        ;;
+esac
 GPIO_DIR="/sys/class/gpio/gpio${GPIO_PIN}"
 SYSFS_EXPORT="/sys/class/gpio/export"
 
